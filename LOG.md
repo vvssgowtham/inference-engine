@@ -7,3 +7,8 @@
 - did: type hints (checked by mypy before running, ignored at runtime) + dataclasses; frozen=True ≈ Java record; field(default_factory=list) stops shared lists
 - broke: first time writing Python tests, took most of the hour. 11 pass, 100% coverage on schemas.py
 - next: asyncio vs Node's event loop
+
+## Day 3 · Thu 3 Dec
+- did: asyncio. gather ran 3 cooks in 1.0 s vs 3.0 s one at a time (like Promise.all). Coroutines don't run until awaited or scheduled; JS promises start right away
+- broke: thought asyncio.sleep used another thread. It doesn't: one thread, await gives control back to the loop. time.sleep blocks it
+- next: NumPy vectorization vs Python loops

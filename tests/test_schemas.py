@@ -8,6 +8,7 @@ from schemas import Request, Summation, Users, get_user, greet, summ
 def test_greet():
     assert greet("Hello") == "Your name is : Hello and age:25"
 
+
 def test_get_user_not_zero():
     assert get_user(2) == "Helloo!"
 
