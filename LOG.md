@@ -12,3 +12,8 @@
 - did: asyncio. gather ran 3 cooks in 1.0 s vs 3.0 s one at a time (like Promise.all). Coroutines don't run until awaited or scheduled; JS promises start right away
 - broke: thought asyncio.sleep used another thread. It doesn't: one thread, await gives control back to the loop. time.sleep blocks it
 - next: NumPy vectorization vs Python loops
+
+## Day 4 · Sat 5 Dec
+- did: NumPy vs Python loop on 1M ints: 37× faster. List ≈ 36 MB (pointers + 28-byte int objects) vs array 8 MB (contiguous int64)
+- broke: thought vectorization = "all at once". It's still a loop, just in C over contiguous memory
+- next: Week 2

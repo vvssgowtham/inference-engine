@@ -9,6 +9,7 @@ def test_all_at_once_is_fast():
     asyncio.run(all_at_a_time())
     assert time.perf_counter() - start < 1.5
 
+
 def test_one_at_a_time_is_slow():
     start = time.perf_counter()
     asyncio.run(one_at_a_time())
