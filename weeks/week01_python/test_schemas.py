@@ -1,7 +1,6 @@
 from dataclasses import FrozenInstanceError
 
 import pytest
-
 from schemas import Request, Summation, Users, get_user, greet, summ
 
 
