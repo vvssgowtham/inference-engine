@@ -17,3 +17,8 @@
 - did: NumPy vs Python loop on 1M ints: 22–37× faster (varies run to run). List ≈ 36 MB (pointers + 28-byte int objects) vs array 8 MB (contiguous int64)
 - broke: thought vectorization = "all at once". It's still a loop, just in C over contiguous memory
 - next: Sat recall quiz + Week 1 note
+
+## Day 5 · Sat 5 Dec
+- did: Week 1 quiz 3/4. NumPy 65× faster (middle of 3 runs: 38.5 ms vs 0.6 ms). Week 1 note written
+- broke: still mixed up mypy: it checks before running, not at runtime. Nothing checks hints at runtime
+- next: Week 2
