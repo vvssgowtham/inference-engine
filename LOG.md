@@ -13,7 +13,7 @@
 - broke: thought asyncio.sleep used another thread. It doesn't: one thread, await gives control back to the loop. time.sleep blocks it
 - next: NumPy vectorization vs Python loops
 
-## Day 4 · Sat 5 Dec
-- did: NumPy vs Python loop on 1M ints: 37× faster. List ≈ 36 MB (pointers + 28-byte int objects) vs array 8 MB (contiguous int64)
+## Day 4 · Fri 4 Dec
+- did: NumPy vs Python loop on 1M ints: 22–37× faster (varies run to run). List ≈ 36 MB (pointers + 28-byte int objects) vs array 8 MB (contiguous int64)
 - broke: thought vectorization = "all at once". It's still a loop, just in C over contiguous memory
-- next: Week 2
+- next: Sat recall quiz + Week 1 note
