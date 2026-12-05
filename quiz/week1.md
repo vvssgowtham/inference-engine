@@ -1,16 +1,33 @@
-What does @dataclass(frozen=True) give you, and what's its Java equivalent?
+# Week 1 · Recall quiz
 
-Firstly dataclass is an annotation which is similar to records in JAVA which helps us in writing non bloated code ( like constructor initialization, setters, getters gets eliminated meaning there is no need of that but internally it handles )
-fronzen=True actually mean that when a variable in a class got assigned with a value there is no way to which we can re-assign another value, compared with java's final keyword. A Java record is closest to @dataclass(frozen=True); a plain @dataclass can still be changed
+Sat 5 Dec 2026 · answered from memory, no notes · **score: 3/4**
 
-Why don't type hints stop a wrong type when the code runs?
+## 1. What does `@dataclass(frozen=True)` give you, and what's its Java equivalent?
 
-Typehints are just code validation/code check rules which evaluates type but inorder to make that typecheck work at run time we use mypy, but mypy checks BEFORE the code runs (like tsc), not at runtime. When the code runs, nothing checks the hints
+Firstly, `@dataclass` is a decorator, similar to records in Java, which helps us write less bloated code (constructor initialization, setters and getters are no longer needed because it handles them internally).
 
-Why does gather finish 3 waits in 1 s instead of 3 s?
+`frozen=True` means that once a variable in a class is assigned a value, there is no way to reassign another value. Compared with Java, it is like the `final` keyword.
 
-gather is an asyncio method, similar to Promise.all in JS. It finishes 3 waits in 1 second because all three start at the same time instead of one after another, so less time is spent waiting. While one task waits, the loop starts the others, so all 3 wait at the same time on one thread
+> **Correction:** a Java record is closest to `@dataclass(frozen=True)`; a plain `@dataclass` can still be changed.
 
-Why is NumPy faster than a Python loop?
+## 2. Why don't type hints stop a wrong type when the code runs?
 
-Numpy is library for handling large scale mathematical computation on arrays, coming to the reason why numpy is faster than python loop is because first data inconsistency in python iterators like (lists,tuples,dictionary) means these are heterogenous can be mixture of types which is again complicated while handling math operations,where as numpy arrays are single data type elements which are stored in continous memory locations so that it evaluates faster also the objects in python were scattered across memory with pointer refernces so it usually takes time in python loop, in simple terms it is the difference between vectorization and python loop: the loop runs in C over the whole array instead of one Python step per number
+Type hints are just code validation/check rules that describe types. In order to check them, we use `mypy`.
+
+> **Correction:** ❌ `mypy` checks **before** the code runs (like `tsc`), not at runtime. When the code runs, nothing checks the hints. Same mistake as Day 2.
+
+## 3. Why does `gather` finish 3 waits in 1 s instead of 3 s?
+
+`gather` is an asyncio method, similar to `Promise.all` in JS. It finishes 3 waits in 1 second because all three start at the same time instead of one after another, so less time is spent waiting.
+
+> **Correction:** while one task waits, the loop starts the others, so all 3 wait at the same time on one thread.
+
+## 4. Why is NumPy faster than a Python loop?
+
+NumPy is a library for handling large-scale mathematical computation on arrays. NumPy is faster than a Python loop because:
+
+- Python collections (lists, tuples, dictionaries) are heterogeneous: they can be a mixture of types, which makes math operations complicated.
+- NumPy arrays hold elements of a single data type, stored in contiguous memory locations, so they evaluate faster.
+- Python objects are scattered across memory with pointer references, so a Python loop usually takes more time.
+
+In simple terms, it is the difference between vectorization and a Python loop: the loop runs in C over the whole array instead of one Python step per number.
