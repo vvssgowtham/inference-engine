@@ -22,3 +22,8 @@
 - did: Week 1 quiz 3/4. NumPy 65× faster (middle of 3 runs: 38.5 ms vs 0.6 ms). Week 1 note written
 - broke: still mixed up mypy: it checks before running, not at runtime. Nothing checks hints at runtime
 - next: Week 2
+
+## Day 6 · Mon 7 Dec
+- did: pandas basics. pandas is for data cleaning and analysis, NumPy for large array computations; pandas is built on top of NumPy. Series = 1D, DataFrame = 2D. Loaded the Kaggle fraud data: 284,315 legitimate (0) vs 492 fraud (1), 99.83% vs 0.17%, using value_counts() and normalize=True
+- broke: thought describe() shows metadata. It shows summary stats; info() shows metadata. to_numpy() gives a real NumPy array, only object dtype when columns mix types
+- next: logistic regression baseline (accuracy trap)

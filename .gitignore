@@ -33,3 +33,4 @@ dist/
 .idea/
 .vscode/
 *.swp
+data/
