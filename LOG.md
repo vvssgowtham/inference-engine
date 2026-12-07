@@ -27,3 +27,8 @@
 - did: pandas basics. pandas is for data cleaning and analysis, NumPy for large array computations; pandas is built on top of NumPy. Series = 1D, DataFrame = 2D. Loaded the Kaggle fraud data: 284,315 legitimate (0) vs 492 fraud (1), 99.83% vs 0.17%, using value_counts() and normalize=True
 - broke: thought describe() shows metadata. It shows summary stats; info() shows metadata. to_numpy() gives a real NumPy array, only object dtype when columns mix types
 - next: logistic regression baseline (accuracy trap)
+
+## Day 7 · Tue 8 Dec
+- did: logistic regression baseline. It's a classification model (yes/no), not regression. Split 80/20 with stratify so both sets keep 0.17% fraud. Accuracy 99.92% vs 99.83% for always saying "not fraud"
+- broke: thought hitting max_iter was divergence. It's "did not converge": the model stopped before finishing tuning. Weights are learned from y_train only, never test data
+- next: XGBoost
