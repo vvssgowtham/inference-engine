@@ -39,8 +39,8 @@ X_train, X_test, y_train, y_test = train_test_split(
 
 # after splitting we need to train the model with the data right - below is how we do it
 model = LogisticRegression(max_iter=1000)
-# /Users/vvssgowtham/Documents/Gowtham/inference-engine/.venv/lib/python3.14/site-packages/sklearn/linear_model/_logistic.py:599: ConvergenceWarning: lbfgs failed to converge after 1000 iteration(s) (status=1):
-# STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT this is what convergenceWarning means (even before trying to match the y_train tuning is completed )
+# ConvergenceWarning ("STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT") means the model hit max_iter
+# before it finished tuning the weights to match y_train (it did not converge). Scaling the data fixes it
 model.fit(X_train, y_train)
 
 # we should test the model right
@@ -53,12 +53,12 @@ print("always-say-0 accuracy:", accuracy_score(y_test, [0] * len(y_test)))
 
 # Entire flow
 # 1. Use pandas for reading data via csv
-# 2. In general we count fraud and not fraud ones(but that is not legitmate), however make sure data is segregated via X and Y with class label
-# 3. we do train test split via scikit learn package and model selection class
+# 2. In general we count fraud and not fraud ones (counting alone doesn't train a model), then segregate the data into X and y using the Class label
+# 3. we do train test split via the scikit-learn package and its model_selection module
 # 4. We start actual training via logistic regression model with max iterations as per our requirement
-#       a. logistic regression is classifier which classifies whether an action is yes or no, how it works is each column is assigned with weights and each value is multiplied with weight given and final summation will be evaluated with sigmoid function which gives probability
-#       b. .fit() continous until it tries to match training rows to y_train as close as possible
-#       c. max_iter means weights can be adjusted 1000 times
+#       a. logistic regression is a classifier which classifies whether an action is yes or no, how it works is each column is assigned with weights and each value is multiplied with weight given and final summation will be evaluated with sigmoid function which gives probability
+#       b. .fit() continues until it tries to match training rows to y_train as close as possible
+#       c. max_iter means weights can be adjusted up to 1000 times
 # 5. we need to test the model right, for that we use predict method with X_test
 # 6. accuracy calculations with y_test and predicted results
 # Weights: they're not set by priority. They start near 0, and the model learns them. Each round, it compares its probabilities with y_train only, never the test data, and adjusts the weights to get closer.

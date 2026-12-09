@@ -32,3 +32,8 @@
 - did: logistic regression baseline. It's a classification model (yes/no), not regression. Split 80/20 with stratify so both sets keep 0.17% fraud. Accuracy 99.92% vs 99.83% for always saying "not fraud"
 - broke: thought hitting max_iter was divergence. It's "did not converge": the model stopped before finishing tuning. Weights are learned from y_train only, never test data
 - next: XGBoost
+
+## Day 8 · Wed 9 Dec
+- did: XGBoost (1000 trees, depth 4, learning rate 0.1, scale_pos_weight 578). Accuracy 99.95% vs logistic regression 99.92% vs always-"not fraud" 99.83%, same test set
+- broke: XGBoost wouldn't load on Mac until brew install libomp. Then called predict() before fit(): the model must study before the exam
+- next: confusion matrix, precision, recall: how many frauds each model actually caught
