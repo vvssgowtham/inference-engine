@@ -1,7 +1,13 @@
 from pathlib import Path
 
 import pandas as pd
-from sklearn.metrics import accuracy_score
+from sklearn.metrics import (
+    accuracy_score,
+    average_precision_score,
+    confusion_matrix,
+    precision_score,
+    recall_score,
+)
 from sklearn.model_selection import train_test_split
 from xgboost import XGBClassifier
 
@@ -35,3 +41,23 @@ print(predict)
 
 print("accuracy: ", accuracy_score(y_test, predict))
 print("always-say-0 accuracy:", accuracy_score(y_test, [0] * len(y_test)))
+
+
+# Confusion matrix: a table comparing the model's predictions with the actual answers,
+# as true negative, false positive, false negative and true positive.
+# .ravel() flattens it into 4 numbers in this order: TN, FP, FN, TP (negative = normal, positive = fraud)
+print("Confusion matrix: ", confusion_matrix(y_test, predict).ravel())
+# Precision: out of the frauds the model predicted, how many are actually fraud.
+# Recall: out of all the actual frauds, how many the model caught.
+print("Precision: ", precision_score(y_test, predict))
+print("Recall: ", recall_score(y_test, predict))
+
+# Precision-recall curve: in XGBoost and logistic regression, the default threshold is 0.5.
+# A probability above 0.5 means fraud, below means normal. We can adjust the threshold, which changes precision and recall.
+# The graph of the two across all thresholds is the precision-recall curve.
+# Average precision: the 0s and 1s alone can't be fully trusted. Both these models first predict a probability (predict_proba),
+# and average precision turns those probabilities into one score (0 to 1) across all thresholds.
+print(
+    "Average precision: ",
+    average_precision_score(y_test, xgb_model.predict_proba(X_test)[:, 1]),
+)

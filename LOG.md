@@ -37,3 +37,8 @@
 - did: XGBoost (1000 trees, depth 4, learning rate 0.1, scale_pos_weight 578). Accuracy 99.95% vs logistic regression 99.92% vs always-"not fraud" 99.83%, same test set
 - broke: XGBoost wouldn't load on Mac until brew install libomp. Then called predict() before fit(): the model must study before the exam
 - next: confusion matrix, precision, recall: how many frauds each model actually caught
+
+## Day 9 · Thu 10 Dec
+- did: confusion matrix, precision, recall, PR-AUC on both models. XGBoost caught 78/98 frauds (8 false alarms), logistic regression 62/98 (11 false alarms). PR-AUC 0.83 vs 0.70. Accuracy hid this: 99.95% vs 99.92%
+- broke: spent a lot of time on XGBoost's inside math (how leaf scores are calculated). My end goal is MLOps & inference, so I need what the parameters do and how to measure the model, not the math
+- next: change the threshold from 0.5 to 0.3 and see how many more frauds XGBoost catches
