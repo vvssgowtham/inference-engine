@@ -45,6 +45,9 @@ print(probabilities)
 # calculate loss
 pos_weight = (y_train == 0).sum() / (y_train == 1).sum()
 loss_fn = nn.BCEWithLogitsLoss(pos_weight=pos_weight)
+# Scikit-learn Logistic Regression / XGBoost: [200000]
+# PyTorch Neural Network: [200000, 1]
+# PyTorch keeps the single output neuron as an extra dimension, so squeeze(1) converts [200000, 1] to [200000].
 loss = loss_fn(model(X_train).squeeze(1), y_train)  # [N, 1] -> [N] to match y_train
 print("\nPositive weight:", pos_weight.item())
 print("Loss:", loss.item())
