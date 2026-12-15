@@ -47,7 +47,7 @@ pos_weight = (y_train == 0).sum() / (y_train == 1).sum()
 loss_fn = nn.BCEWithLogitsLoss(pos_weight=pos_weight)
 loss = loss_fn(model(X_train).squeeze(1), y_train)  # [N, 1] -> [N] to match y_train
 print("\nPositive weight:", pos_weight.item())
-print("Initial loss:", loss.item())
+print("Loss:", loss.item())
 
 # Backpropagation
 loss.backward()
