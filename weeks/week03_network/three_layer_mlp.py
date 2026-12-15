@@ -51,4 +51,3 @@ print("Initial loss:", loss.item())
 
 # Backpropagation
 loss.backward()
-print("Gradient shape:", model[0].weight.grad.shape)
