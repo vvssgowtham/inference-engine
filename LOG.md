@@ -52,3 +52,8 @@
 - did: PyTorch tensors and autograd. Tensors are similar to NumPy arrays, but they can track gradients and run on GPUs. Every tensor has a dtype, shape and device. Loaded the fraud data as tensors. Autograd in 4 steps: requires_grad=True → calculate the loss → loss.backward() → w.grad. torch.no_grad() stops tracking
 - broke: called it "backtracking"; the real name is backpropagation. Also thought .grad is the final answer: it's the direction to move w so the loss goes down (w.grad = -18 means make w bigger)
 - next: 3-layer MLP on the fraud data
+
+## Day 13 · Tue 15 Dec
+- did: first neural network in PyTorch: nn.Sequential with 30 → 64 → 32 → 1 (Linear + ReLU). Forward pass on 1 and 8 transactions; sigmoid turns scores into fraud probabilities (~0.5 before training). Weighted loss with BCEWithLogitsLoss(pos_weight = normal ÷ fraud), then loss.backward()
+- broke: used fit_transform on test data, which leaks test info: fit the scaler on train only, then transform test. The loss failed on shape [N, 1] vs [N]: fixed with .squeeze(1)
+- next: training loop by hand with a train/val split
